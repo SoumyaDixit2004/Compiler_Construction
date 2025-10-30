@@ -1,0 +1,18 @@
+%{
+#include <stdio.h>
+int aw = 0;
+%}
+
+%%
+[Aa][a-zA-Z]*   { aw++; }
+[a-zA-Z]+       ;
+[\t\n ]+        ;
+%%
+
+int yywrap() { return 1; }
+
+int main() {
+    yylex();
+    printf("Words starting with a/A: %d\n", aw);
+    return 0;
+}

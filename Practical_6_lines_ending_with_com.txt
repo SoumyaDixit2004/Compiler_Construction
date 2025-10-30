@@ -1,0 +1,16 @@
+%{
+#include <stdio.h>
+int l_no = 0;
+%}
+
+%%
+.*com\n    { l_no++; printf("Line %d ended with 'com'\n", l_no); }
+.*\n       { l_no++; printf("Line %d does not end with 'com'\n", l_no); }
+%%
+
+int yywrap() { return 1; }
+
+int main() {
+    yylex();
+    return 0;
+}
